@@ -64,13 +64,13 @@ jobs:
     steps:
     # Check out the main repo
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         path: main
 
     # Check out the 32Blit API we build against
     - name: Checkout 32Blit API
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: 32blit/32blit-sdk
         path: 32blit-sdk
@@ -100,14 +100,14 @@ jobs:
     - name: Setup Emscripten cache
       if: matrix.name == 'Emscripten'
       id: cache-system-libraries
-      uses: actions/cache@v3
+      uses: actions/cache@v6
       with:
         path: ${{env.EM_CACHE_FOLDER}}
         key: ${{env.EM_VERSION}}-${{runner.os}}
 
     - name: Setup Emscripten
       if: matrix.name == 'Emscripten'
-      uses: mymindstorm/setup-emsdk@v14
+      uses: emscripten-core/setup-emsdk@v16
       with:
         version: ${{env.EM_VERSION}}
         actions-cache-folder: ${{env.EM_CACHE_FOLDER}}
